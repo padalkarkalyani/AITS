@@ -1,0 +1,171 @@
+
+<%@page import="java.sql.*" %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic CRM</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+    <style>
+         .brandname:hover{
+            text-decoration: none;
+            background-color: transparent;
+        }
+    
+        .aits{
+            color: cyan;
+        }
+        
+        .crm{
+            font-size:25px;
+        }
+        
+        ul{
+            list-style-type: none;
+            padding:-5px;
+            margin:0px;
+            background:linear-gradient(to right,slateblue,skyblue);
+            width : 100%;
+            overflow: hidden;
+            font-size: 18px;
+            position: sticky;
+            top: 0;
+            
+        }
+
+        li a{
+            color: white;
+            text-decoration: none;
+            padding: 13px 10px;
+            margin-top: 10px ;
+            display: inline-block;
+            float: left;
+           
+        }
+        li a:hover{
+            background-color: limegreen;
+            color: white;
+            text-decoration: none;
+            padding-bottom: 10px;
+        }
+
+        .datashift{
+            float: right;
+        }   
+        .panelclass{
+            margin-top: 20px;
+        }
+        .thclass{
+          background-color:#1D2951 ;
+          color: white;  
+        }
+
+        .btnclass{
+            margin-bottom: 10px;
+        }
+    </style>
+   
+</head>
+
+<body>
+     <ul>
+       <li><a class="brandname">
+                 <span class="aits">AITS</span>  
+                 <span class="crm">CRM</span>
+         </a></li>
+         <li><a href="index.html" class="datashift">Log Out</a></li>
+        <li><a href="adminDashboard.jsp" class="datashift">Go To Dashboard</a></li>
+        <li><a class="datashift">Welcome Admin</a></li>
+    </ul>
+    
+    <div class="container">
+       <div class="panel panel-primary panelclass">
+
+        <div class="panel-heading text-center">
+            <h3>Update Users</h3>
+        </div>
+
+        <div class="panel-body">
+
+            <a href="CreateUser.jsp"class="btn btn-info btnclass">
+                <span class="glyphicon glyphicon-plus"></span> Add New Users
+            </a>
+            
+
+            <table class="table table-bordered">
+
+                <tr class="thclass">
+                    <th>Sr.No</th>
+                    <th>User ID</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Phone No</th>
+                    <th>Email Id</th>
+                    <th>Username</th>
+                    <th>Password</th>
+                    <th colspan="2">Action</th>
+                </tr>
+                
+                <%
+                    try
+                    {
+                        Class.forName("com.mysql.jdbc.Driver");
+                        
+                        Connection conn=DriverManager.getConnection("jdbc:mysql://localhost:3306/aits_crm_db","root","");
+                        Statement st=conn.createStatement();
+                        
+                       
+                            String sql="select*from users where username!='Admin' and password!='admin123' order by userid desc";
+                            ResultSet rs=st.executeQuery(sql);
+                        
+                        
+                       
+                        
+                        int srno=1001;
+                        while(rs.next())
+                        {
+                        %> 
+                        
+                        <tr>
+                            <td><%=srno %></td>
+                            <td><%=rs.getInt("USERID")%></td>
+                            <td><%=rs.getString("FNAME")%></td>
+                            <td><%=rs.getString("LNAME")%></td>
+                            <td><%=rs.getString("PHONENO")%></td>
+                            <td><%=rs.getString("EMAIL")%></td>
+                            <td><%=rs.getString("USERNAME")%></td>
+                            <td><%=rs.getString("PASSWORD")%></td>
+                            
+                            
+                             <td><a href="UpdateUsers_form.jsp?uid=<%=rs.getInt("USERID")%>" class="btn btn-info">
+                                    <span class="glyphicon glyphicon-pencil"></span> UPDATE
+                                </a>
+                            </td>
+                        </tr>
+                <%
+                    srno++;
+                        } 
+                        conn.close();
+                    }
+                    catch(Exception e)
+                    {
+                        System.out.print(e);
+                    
+                    }
+                %> 
+
+            </table>
+
+        </div>
+
+       </div>
+
+        
+    </div>  
+
+</body>
+</html>

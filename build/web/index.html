@@ -1,0 +1,139 @@
+
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic CRM</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    
+<style type="text/css">
+    
+        body
+	{
+            background-image: url("images/login.jpg");
+            background-size: cover;
+		
+	}
+        
+        .brandname:hover{
+            text-decoration: none;
+            background-color: transparent;
+        }
+        
+        .aits{
+            color: cyan;
+        }
+        
+        .crm{
+            font-size:25px;
+        }
+        
+         
+
+        ul{
+            list-style-type: none;
+            padding:-5px;
+            margin:0px;
+            background:linear-gradient(to right,slateblue,skyblue);
+            width : 100%;
+            overflow: hidden;
+            font-size: 18px;
+            position: sticky;
+            top: 0;
+            
+        }
+
+        li a{
+            color: white;
+            text-decoration: none;
+            padding: 13px 10px;
+            margin-top: 10px ;
+            display: inline-block;
+            float: left;
+           
+        }
+        li a:hover{
+            background-color: limegreen;
+            color: white;
+            text-decoration: none;
+            padding-bottom: 10px;
+        }
+
+        .datashift{
+            float: right;
+        }
+	.containerclass{
+		width: 25%;
+		border-radius: 10px;
+                background: rgba(0,0,0, 0.5);
+		text-align: center;
+		margin-top: 12%;
+		padding-top: 30px;
+                padding-bottom: 30px;
+		margin-left:37%;
+                margin-bottom: 13%;
+
+
+
+	}
+	.login_form_class{
+		width:65%;
+		text-align: center;
+		margin-left: 18%;
+		color: white;
+		
+	}
+	.btnclass{
+		background: linear-gradient(to left, cyan,rgba(0, 0, 0, 0));
+                color: white;
+                border: none;
+                
+	}
+
+	
+
+
+</style>
+</head>
+<body>
+    
+    <ul>
+         <li><a class="brandname">
+                 <span class="aits">AITS</span>  
+                 <span class="crm">CRM</span>
+         </a></li>
+
+        <li><a href="index.html" class="datashift">Log In</a></li>
+        <li><a href="#" class="datashift">Welcome</a></li>
+        
+    </ul>
+   
+	<div class="container containerclass">
+
+          
+            <form class="login_form_class" method="post" action="loginCheck.jsp">
+			<h4><label>Acadmic CRM</label></h4>
+			<div class="form-group">
+				<input type="text" placeholder="username" name="username" class="form-control">
+			</div>
+
+			<div class="form-group">
+				<input type="password" placeholder="Password" name="password" class="form-control">
+			</div>
+                        
+			<div class="form-group">
+				<button class="btn  form-control btnclass" type="submit" >Login</button>
+			</div>
+
+			<div class="form-group">
+				<button class="btn  form-control btnclass" type="reset">Reset</button>
+			</div>
+			
+			
+		</form>
+    </div><!--end of container-->
+
+</body>
+</html>
